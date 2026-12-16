@@ -24,6 +24,12 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "vite"
         update-types: ["version-update:semver-major"]
+      # marked and its plugins are peer dependencies of @analogjs/content,
+      # which pins the marked major; they move with an Analog upgrade.
+      - dependency-name: "marked"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "marked-*"
+        update-types: ["version-update:semver-major"]
     groups:
       # Angular and Analog packages must move together.
       angular:
