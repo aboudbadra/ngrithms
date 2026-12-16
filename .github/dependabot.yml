@@ -1,0 +1,49 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    ignore:
+      # Angular majors need a coordinated upgrade (every @angular/* package,
+      # the CLI, Analog and the TypeScript version they require). Do those by hand.
+      - dependency-name: "@angular/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@angular-devkit/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@schematics/angular"
+        update-types: ["version-update:semver-major"]
+      # Analog majors track Angular majors.
+      - dependency-name: "@analogjs/*"
+        update-types: ["version-update:semver-major"]
+      # TypeScript must stay inside the range the current Angular version supports.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # vitest and vite run through Analog/Angular tooling; their majors move with it.
+      - dependency-name: "vitest"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "vite"
+        update-types: ["version-update:semver-major"]
+    groups:
+      # Angular and Analog packages must move together.
+      angular:
+        applies-to: version-updates
+        patterns: ["@angular/*", "@angular-devkit/*", "@schematics/angular", "@analogjs/*", "zone.js"]
+      angular-security:
+        applies-to: security-updates
+        patterns: ["@angular/*", "@angular-devkit/*", "@schematics/angular", "@analogjs/*", "zone.js"]
+      # Our own libraries, so their releases show up as one PR.
+      ngrithms:
+        applies-to: version-updates
+        patterns: ["@ngrithms/*"]
+      # Everything else: one monthly PR for minor and patch bumps...
+      minor-and-patch:
+        applies-to: version-updates
+        update-types: ["minor", "patch"]
+        patterns: ["*"]
+        exclude-patterns: ["@angular/*", "@angular-devkit/*", "@schematics/angular", "@analogjs/*", "zone.js", "@ngrithms/*"]
+      # ...and one PR for security fixes in (mostly indirect) dependencies.
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+        exclude-patterns: ["@angular/*", "@angular-devkit/*", "@schematics/angular", "@analogjs/*", "zone.js"]
