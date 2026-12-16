@@ -34,7 +34,7 @@
     "@ngrithms/hotkeys": "^0.1.0",
     "@ngrithms/idle": "^0.4.1",
     "front-matter": "^4.0.2",
-    "marked": "^15.0.7",
+    "marked": "^18.4.1",
     "marked-gfm-heading-id": "^4.1.1",
     "marked-highlight": "^2.2.1",
     "marked-mangle": "^1.1.10",
