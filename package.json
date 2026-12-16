@@ -5,6 +5,7 @@
   "engines": {
     "node": ">=20.19.1"
   },
+  "packageManager": "npm@10.9.2",
   "scripts": {
     "ng": "ng",
     "dev": "vite",
